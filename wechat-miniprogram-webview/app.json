@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "VOC Fingerprint",
+    "navigationBarBackgroundColor": "#0f1418",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0f1418"
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1418">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="VOC Fingerprint">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>VOC Two-Stage Color Fingerprint Recognition</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./app-ui.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>VOC Two-Stage Color Fingerprint Recognition</h1>
+      <p>Three-dot colorimetric array with paired RGB/Hue matching for fumed and air-recovered images.</p>
+    </div>
+    <div class="status-pill" id="dbStatus">Database: 0 records</div>
+  </header>
+
+  <main class="layout">
+    <section class="panel workspace-panel">
+      <div class="panel-title">
+        <h2>Unknown Sample</h2>
+        <button id="identifyBtn" class="primary-btn" type="button">Identify Gas</button>
+      </div>
+
+      <div class="image-grid">
+        <article class="image-box">
+          <div class="box-head">
+            <div>
+              <h3>Fumed Stage</h3>
+              <span id="sampleFumedState">Waiting for image</span>
+            </div>
+            <label class="file-btn">
+              Choose Image
+              <input id="sampleFumedInput" type="file" accept="image/*">
+            </label>
+          </div>
+          <div class="canvas-wrap" data-stage="sampleFumed">
+            <canvas id="sampleFumedCanvas"></canvas>
+            <div id="sampleFumedOverlay" class="overlay"></div>
+          </div>
+          <div class="tool-row">
+            <button data-auto="sampleFumed" type="button">Auto Locate</button>
+            <button data-clear="sampleFumed" type="button">Clear Points</button>
+          </div>
+        </article>
+
+        <article class="image-box">
+          <div class="box-head">
+            <div>
+              <h3>After Air Exposure</h3>
+              <span id="sampleAfterState">Waiting for image</span>
+            </div>
+            <label class="file-btn">
+              Choose Image
+              <input id="sampleAfterInput" type="file" accept="image/*">
+            </label>
+          </div>
+          <div class="canvas-wrap" data-stage="sampleAfter">
+            <canvas id="sampleAfterCanvas"></canvas>
+            <div id="sampleAfterOverlay" class="overlay"></div>
+          </div>
+          <div class="tool-row">
+            <button data-auto="sampleAfter" type="button">Auto Locate</button>
+            <button data-clear="sampleAfter" type="button">Clear Points</button>
+          </div>
+        </article>
+      </div>
+
+      <section class="result-panel">
+        <div>
+          <h2>Recognition Result</h2>
+          <p id="resultText">Upload both unknown-sample images to identify a gas or binary mixture.</p>
+        </div>
+        <div id="rankList" class="rank-list"></div>
+      </section>
+
+      <section class="gas-detail-panel">
+        <div class="panel-title compact">
+          <h2>Matched Gas Information</h2>
+        </div>
+        <div id="gasDetails" class="gas-details empty">Detailed gas information will appear after a valid paired match.</div>
+      </section>
+
+      <section class="feature-panel">
+        <div class="panel-title compact">
+          <h2>Current Color Fingerprint</h2>
+          <button id="copySampleBtn" type="button">Copy Data</button>
+        </div>
+        <div id="featureTable" class="feature-table empty">No complete fingerprint extracted yet.</div>
+      </section>
+    </section>
+
+    <aside class="panel library-panel">
+      <h2>Reference Library</h2>
+      <p class="muted">Each reference needs paired fumed and air-recovered images. Repeated trials can be saved under the same gas name to improve matching stability.</p>
+
+      <div class="gas-form">
+        <label>
+          Gas Name
+          <input id="gasNameInput" type="text" placeholder="Example: Tetrahydrofuran / THF">
+        </label>
+        <div class="mini-upload">
+          <label class="file-btn">
+            Reference Fumed
+            <input id="refFumedInput" type="file" accept="image/*">
+          </label>
+          <label class="file-btn">
+            Reference After Air
+            <input id="refAfterInput" type="file" accept="image/*">
+          </label>
+        </div>
+        <div class="mini-status">
+          <span id="refFumedState">Fumed: not loaded</span>
+          <span id="refAfterState">After air: not loaded</span>
+        </div>
+        <button id="saveRefBtn" class="primary-btn full" type="button">Save Right-Side Images as Reference</button>
+        <button id="saveSampleAsRefBtn" class="full" type="button">Save Current Left Fingerprint as Reference</button>
+      </div>
+
+      <div class="library-actions">
+        <button id="exportBtn" type="button">Export JSON</button>
+        <label class="file-btn secondary">
+          Import JSON
+          <input id="importInput" type="file" accept="application/json,.json">
+        </label>
+      </div>
+
+      <div id="libraryList" class="library-list empty">The reference library is empty.</div>
+    </aside>
+  </main>
+
+  <template id="featureRowTemplate">
+    <div class="feature-row">
+      <span class="feature-stage"></span>
+      <span class="feature-dot"></span>
+      <span class="swatch"></span>
+      <span class="feature-rgb"></span>
+      <span class="feature-hue"></span>
+    </div>
+  </template>
+
+  <script src="./voc_color_range_database.js"></script>
+  <script src="./mixed_color_range_database.js"></script>
+  <script src="./molecule_models.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

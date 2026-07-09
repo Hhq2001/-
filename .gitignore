@@ -1,0 +1,36 @@
+# Raw experiment datasets and local detection samples
+机器学习图片(1)/
+气体识别/
+混合气体识别/
+溶剂分子结构/
+
+# Generated delivery folders and archives
+VOC气体识别_PWA手机安装版/
+VOC气体识别软件_便携版/
+VOC气体识别_微信小程序发布模板_已配置Netlify网址/
+*.zip
+*.rar
+
+# Large/reference documents not needed for the software repository
+*.pptx
+*.pdf
+
+# Local upload/build reports
+wechat_upload_info.json
+detection_validation_report.csv
+detection_validation_report.json
+
+# Common local build outputs
+node_modules/
+dist/
+build/
+.gradle/
+.idea/
+.vscode/
+*.log
+__pycache__/
+*.pyc
+project.private.config.json
+
+# Separate Git metadata directory used by this restricted workspace
+aa/
